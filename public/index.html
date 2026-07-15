@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Cards on the Wall</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🃏 Task Cards on the Wall</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="wall">Task Wall</button>
+      <button class="tab-btn" data-view="people">People</button>
+      <button class="tab-btn" data-view="kpis">KPIs</button>
+    </nav>
+    <button id="newTaskBtn" class="primary-btn">+ New Task</button>
+  </header>
+
+  <main>
+    <section id="wallView" class="view active">
+      <div id="wall" class="wall"></div>
+    </section>
+
+    <section id="peopleView" class="view">
+      <div id="peopleList" class="people-grid"></div>
+    </section>
+
+    <section id="kpisView" class="view">
+      <div id="orgTotals" class="org-totals"></div>
+      <table class="kpi-table">
+        <thead>
+          <tr>
+            <th>Name</th><th>Card Level</th><th>Completed</th><th>Missed</th>
+            <th>On-Time %</th><th>Avg Response (min)</th><th>Reliability</th>
+            <th>Best Category</th><th>Accept Rate %</th>
+          </tr>
+        </thead>
+        <tbody id="kpiRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>New Task</h2>
+      <form id="taskForm">
+        <label>1. What needs to be done?
+          <textarea name="description" required placeholder="e.g. Call all volunteers for Saturday event"></textarea>
+        </label>
+        <label>2. Size
+          <select name="size">
+            <option value="">Let the system decide</option>
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+            <option>Emergency</option>
+          </select>
+        </label>
+        <label>3. Type
+          <select name="type">
+            <option value="">Let the system decide</option>
+            <option value="email">Email</option>
+            <option value="text">Text</option>
+            <option value="phone">Phone call</option>
+            <option value="field">Field work</option>
+            <option value="paperwork">Paperwork</option>
+            <option value="management">Management</option>
+          </select>
+        </label>
+        <label>4. When is it due?
+          <input type="datetime-local" name="dueDate" />
+        </label>
+        <label>5. Special skills needed (comma separated)
+          <input type="text" name="skillsNeeded" placeholder="e.g. communication, scheduling" />
+        </label>
+        <label>6. Location (optional)
+          <input type="text" name="location" placeholder="e.g. Springfield" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" name="sensitive" />
+          Is this task sensitive?
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancelTaskBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Post Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
